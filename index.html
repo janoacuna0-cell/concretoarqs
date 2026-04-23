@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concreto Arqs - Método ACLARA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Nueva Tipografía Premium: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility, transform;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .seq-img {
+            will-change: opacity;
+        }
+        
+        /* Navbar transparent state in hero */
+        .nav-hero {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+        }
+
+        /* Navbar scrolled state (past hero) */
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        .text-shadow-subtle {
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Logo Positioning Classes for smooth transition */
+        .logo-center {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .logo-left {
+            left: 1.5rem; /* Matches px-6 padding of the container */
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .logo-left {
+                left: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 selection:bg-black selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-700 bg-transparent py-6 nav-hero">
+        <div class="max-w-7xl mx-auto px-6 relative flex items-center justify-between h-12 w-full">
+            
+            <!-- Dynamic Logo -->
+            <div id="nav-logo-container" class="absolute transition-all duration-700 ease-in-out logo-center flex items-center z-50">
+                <span id="nav-logo-text" class="text-xl md:text-2xl font-bold tracking-widest text-white transition-colors duration-500 uppercase">
+                    Concreto <span class="font-light opacity-80">Arqs</span>
+                </span>
+            </div>
+
+            <!-- Spacer so justify-between works when links appear -->
+            <div class="flex-1"></div>
+
+            <!-- Desktop Menu (Hidden in Hero) -->
+            <div id="nav-links" class="flex justify-end space-x-8 items-center opacity-0 pointer-events-none transition-opacity duration-500 z-40">
+                <a href="#metodo" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Método</a>
+                <a href="#proyectos" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Proyectos</a>
+                <a href="#sobre-mi" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Sobre mí</a>
+                <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">FAQ</a>
+                <a href="https://wa.me/542804354197?text=Hola%20Manu,%20vengo%20de%20la%20web%20y%20quiero%20agendar%20una%20reuni%C3%B3n%20por%20el%20M%C3%A9todo%20ACLARA" class="bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-all">
+                    Contacto
+                </a>
+            </div>
+
+            <!-- Mobile Toggle (Hidden in Hero) -->
+            <button id="mobile-menu-btn" class="md:hidden opacity-0 pointer-events-none text-black transition-all duration-500 z-40">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl py-6 px-6 flex-col space-y-4 md:hidden border-t text-center">
+            <a href="#metodo" class="mobile-link text-lg font-medium text-gray-800 border-b border-gray-100 pb-2">Método</a>
+            <a href="#proyectos" class="mobile-link text-lg font-medium text-gray-800 border-b border-gray-100 pb-2">Proyectos</a>
+            <a href="#sobre-mi" class="mobile-link text-lg font-medium text-gray-800 border-b border-gray-100 pb-2">Sobre mí</a>
+            <a href="#faq" class="mobile-link text-lg font-medium text-gray-800 border-b border-gray-100 pb-2">FAQ</a>
+            <a href="https://wa.me/542804354197?text=Hola%20Manu,%20vengo%20de%20la%20web%20y%20quiero%20agendar%20una%20reuni%C3%B3n%20por%20el%20M%C3%A9todo%20ACLARA" class="bg-black text-white py-4 rounded-xl text-center font-bold">
+                Agendar Reunión
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sticky Scroll Sequence Hero -->
+    <div id="hero-scroll-container" style="height: 400vh; position: relative;">
+        <div class="sticky top-0 h-screen w-full overflow-hidden bg-black flex flex-col items-center justify-center">
+            
+            <div class="absolute inset-0 z-0 bg-black">
+                <img src="./assets/house_construction.png" class="seq-img w-full h-full object-cover absolute inset-0 z-10" />
+                <img src="./assets/house_finished.png" class="seq-img w-full h-full object-cover absolute inset-0 z-20" style="opacity: 0;" />
+                <div class="absolute inset-0 bg-black/30 z-30 pointer-events-none"></div>
+            </div>
+
+            <div class="relative z-40 max-w-4xl mx-auto px-6 text-center text-white flex flex-col items-center justify-center h-full pt-10">
+                <div class="relative w-full max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[300px]">
+                    <h1 id="hero-text-1" class="text-5xl md:text-6xl font-light tracking-tight absolute left-0 right-0 mx-auto text-center transition-opacity duration-300 text-shadow-subtle leading-tight w-full">
+                        Primero planificás.
+                    </h1>
+                    
+                    <h1 id="hero-text-2" class="text-5xl md:text-6xl font-light tracking-tight absolute left-0 right-0 mx-auto opacity-0 text-center transition-opacity duration-300 text-shadow-subtle leading-tight w-full">
+                        Después construís.
+                    </h1>
+                    
+                    <h1 id="hero-text-3" class="text-5xl md:text-6xl font-light tracking-tight absolute left-0 right-0 mx-auto opacity-0 text-center transition-opacity duration-300 text-shadow-subtle leading-tight w-full">
+                        Tu casa no es chica,<br/>
+                        <span class="opacity-80 mt-4 block text-3xl md:text-4xl font-normal">está mal resuelta.</span>
+                    </h1>
+
+                    <div id="hero-final-content" class="absolute left-0 right-0 mx-auto w-full max-w-xl flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+                        <p class="text-xl md:text-xl font-light text-white/95 mb-10 leading-loose text-shadow-subtle px-4">
+                            Proyectá tu ampliación o reforma en 30 días con el <span class="font-semibold text-white">Método ACLARA</span>.
+                            <br class="hidden md:block"/>
+                            Planos claros, costos definidos y cero improvisación.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center w-full px-4">
+                            <a href="https://wa.me/542804354197?text=Hola%20Manu,%20vengo%20de%20la%20web%20y%20quiero%20agendar%20una%20reuni%C3%B3n%20por%20el%20M%C3%A9todo%20ACLARA" class="group bg-white text-black px-8 py-4 rounded-full font-bold flex items-center gap-3 hover:scale-105 transition-transform shadow-xl w-full sm:w-auto justify-center">
+                                Agendar reunión gratuita
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                            <a href="#metodo" class="px-8 py-4 rounded-full font-semibold border border-white/40 hover:bg-white/10 hover:border-white transition-colors text-white backdrop-blur-sm w-full sm:w-auto justify-center">
+                                Ver cómo funciona
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="scroll-indicator" class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-2 transition-opacity duration-300">
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-medium opacity-80">Scroll para avanzar</span>
+                    <i data-lucide="arrow-down" class="w-5 h-5 animate-bounce opacity-80 mt-1"></i>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 h-[2px] bg-white/10 w-full z-50">
+                <div id="hero-progress-bar" class="h-full bg-white/60 w-0 transition-none"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- La Realidad Section (Centrada) -->
+    <section class="py-24 bg-white px-6">
+        <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+            <div class="fade-in-section w-full mb-16">
+                <span class="text-sm font-bold tracking-widest text-gray-400 uppercase">La realidad del mercado</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-8 tracking-tight text-black">
+                    El error no es tu casa, <br />
+                    es cómo está pensada.
+                </h2>
+                <div class="space-y-6 text-lg text-gray-600 max-w-2xl mx-auto">
+                    <p>La mayoría de los propietarios empiezan a romper paredes sin un plan real, confiando en la improvisación del constructor.</p>
+                    <p class="italic font-medium text-black py-6 px-8 bg-gray-50 rounded-3xl my-8 shadow-sm">
+                        "La mayoría de las reformas fallan antes de empezar."
+                    </p>
+                    <p>Esto deriva en presupuestos que se duplican, tiempos que no se cumplen y un resultado que nunca termina de convencer.</p>
+                </div>
+            </div>
+            
+            <div class="relative w-full rounded-3xl overflow-hidden shadow-2xl fade-in-section aspect-video" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1503387762-592dee58c160?auto=format&fit=crop&q=80&w=1200" alt="Obra en construcción caótica" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+                <div class="absolute inset-0 bg-black/10 hover:bg-transparent transition-colors"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Método Section (Centrada) -->
+    <section id="metodo" class="py-24 bg-[#F9F9F9] px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 fade-in-section">
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">Proyecto en 30 días</h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto italic">El Método ACLARA transforma la incertidumbre en un plan ejecutable.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group fade-in-section flex flex-col items-center text-center">
+                    <div class="p-4 bg-gray-50 rounded-full group-hover:bg-black group-hover:text-white transition-colors mb-6">
+                        <i data-lucide="clock" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-xl font-black text-gray-200 mb-2">01</span>
+                    <h3 class="text-2xl font-bold mb-4">Definición</h3>
+                    <p class="text-gray-600 leading-relaxed">Analizamos qué ampliar, cómo hacerlo y por qué. Optimizamos cada metro cuadrado según tus necesidades reales.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group fade-in-section flex flex-col items-center text-center" style="transition-delay: 150ms;">
+                    <div class="p-4 bg-gray-50 rounded-full group-hover:bg-black group-hover:text-white transition-colors mb-6">
+                        <i data-lucide="file-text" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-xl font-black text-gray-200 mb-2">02</span>
+                    <h3 class="text-2xl font-bold mb-4">Documentación</h3>
+                    <p class="text-gray-600 leading-relaxed">Generamos planos técnicos precisos para que el constructor sepa exactamente qué hacer, eliminando la improvisación.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group fade-in-section flex flex-col items-center text-center" style="transition-delay: 300ms;">
+                    <div class="p-4 bg-gray-50 rounded-full group-hover:bg-black group-hover:text-white transition-colors mb-6">
+                        <i data-lucide="calculator" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-xl font-black text-gray-200 mb-2">03</span>
+                    <h3 class="text-2xl font-bold mb-4">Presupuesto</h3>
+                    <p class="text-gray-600 leading-relaxed">Costos claros y detallados antes de comprar el primer ladrillo. Sabrás cuánto vas a gastar desde el día uno.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Centrada con Foto de Manu) -->
+    <section id="sobre-mi" class="py-24 bg-white px-6">
+        <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+            
+            <div class="fade-in-section mb-16 w-full">
+                <span class="text-sm font-bold tracking-widest text-gray-400 uppercase">El profesional detrás del método</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-2 tracking-tight">Arquitectura con sentido.</h2>
+            </div>
+
+            <div class="relative fade-in-section mb-12 w-64 h-64 md:w-80 md:h-80 mx-auto group" style="transition-delay: 100ms;">
+                <!-- OJO: Aquí se enlaza la foto real de Manu Lanus -->
+                <img src="./assets/manu_lanus.jpg" alt="Arquitecto Manu Lanus" class="w-full h-full object-cover rounded-full shadow-2xl grayscale group-hover:grayscale-0 transition-all duration-500 border-8 border-white" />
+                <div class="absolute bottom-2 -right-4 bg-black text-white px-6 py-3 rounded-full shadow-xl">
+                    <p class="text-lg font-bold">5+ años</p>
+                </div>
+            </div>
+            
+            <div class="fade-in-section w-full max-w-2xl mx-auto" style="transition-delay: 200ms;">
+                <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                    <p>Soy Manu Lanus C., y mi misión es que disfrutes el proceso de transformar tu hogar tanto como el resultado final.</p>
+                    <p>Me especializo en optimizar espacios y evitar los errores críticos que drenan el presupuesto de las familias argentinas.</p>
+                    <p>Mi enfoque combina diseño estético con una planificación técnica rigurosa. Con el Método ACLARA, eliminamos el miedo a la obra dándote el control total.</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Projects Grid (Centrada) -->
+    <section id="proyectos" class="py-24 bg-[#F9F9F9] px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col items-center text-center mb-16 gap-4 fade-in-section max-w-3xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">+50 familias ya planificaron su casa</h2>
+                <p class="text-gray-500 text-lg">Proyectos de alta gama donde la claridad fue el pilar fundamental.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="h-80 rounded-2xl overflow-hidden relative group cursor-pointer fade-in-section" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Proyecto" />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-bold tracking-widest uppercase text-sm border-b border-white pb-1">Ver Proyecto</span>
+                    </div>
+                </div>
+                <div class="h-80 rounded-2xl overflow-hidden relative group cursor-pointer fade-in-section" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Proyecto" />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-bold tracking-widest uppercase text-sm border-b border-white pb-1">Ver Proyecto</span>
+                    </div>
+                </div>
+                <div class="h-80 rounded-2xl overflow-hidden relative group cursor-pointer fade-in-section" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Proyecto" />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-bold tracking-widest uppercase text-sm border-b border-white pb-1">Ver Proyecto</span>
+                    </div>
+                </div>
+                <div class="h-80 rounded-2xl overflow-hidden relative group cursor-pointer fade-in-section" style="transition-delay: 400ms;">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Proyecto" />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-bold tracking-widest uppercase text-sm border-b border-white pb-1">Ver Proyecto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 bg-white px-6">
+        <div class="max-w-3xl mx-auto fade-in-section">
+            <h2 class="text-4xl font-bold text-center mb-16 tracking-tight">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <div class="border border-gray-100 rounded-2xl overflow-hidden faq-item">
+                    <button class="faq-button w-full p-6 text-left flex justify-between items-center bg-gray-50/50 hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-lg">¿Para qué sirve el Método ACLARA?</span>
+                        <i data-lucide="plus" class="faq-icon transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden">
+                        <div class="p-6 text-gray-600 leading-relaxed border-t border-gray-100">
+                            Es un servicio de consultoría y proyecto técnico de 30 días que te entrega todo lo que necesitás para empezar tu obra sin dudas: planos de distribución, listado de materiales y un presupuesto real estimado.
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-gray-100 rounded-2xl overflow-hidden faq-item">
+                    <button class="faq-button w-full p-6 text-left flex justify-between items-center bg-gray-50/50 hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-lg">¿Tengo que saber exactamente qué quiero?</span>
+                        <i data-lucide="plus" class="faq-icon transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden">
+                        <div class="p-6 text-gray-600 leading-relaxed border-t border-gray-100">
+                            No hace falta. Parte de nuestro trabajo en la etapa de Definición es ayudarte a descubrir el potencial oculto de tu casa y cómo resolver tus necesidades espaciales de la forma más inteligente.
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-gray-100 rounded-2xl overflow-hidden faq-item">
+                    <button class="faq-button w-full p-6 text-left flex justify-between items-center bg-gray-50/50 hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-lg">¿Trabajás de forma online?</span>
+                        <i data-lucide="plus" class="faq-icon transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden">
+                        <div class="p-6 text-gray-600 leading-relaxed border-t border-gray-100">
+                            ¡Sí! El Método ACLARA está diseñado para poder ejecutarse 100% online. Trabajamos con videollamadas y herramientas de visualización 3D para que sientas que estamos ahí con vos.
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-gray-100 rounded-2xl overflow-hidden faq-item">
+                    <button class="faq-button w-full p-6 text-left flex justify-between items-center bg-gray-50/50 hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-lg">¿Cuánto tarda el proceso completo?</span>
+                        <i data-lucide="plus" class="faq-icon transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden">
+                        <div class="p-6 text-gray-600 leading-relaxed border-t border-gray-100">
+                            El compromiso es de 30 días corridos desde que iniciamos la etapa de diagnóstico. Es un proceso intensivo y enfocado para que no pierdas tiempo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Centrado) -->
+    <footer class="bg-black text-white pt-24 pb-12 px-6">
+        <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+            <div class="mb-20 fade-in-section w-full">
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-10">Antes de construir, <br />necesitás un plan.</h2>
+                <a href="https://wa.me/542804354197?text=Hola%20Manu,%20vengo%20de%20la%20web%20y%20quiero%20agendar%20una%20reuni%C3%B3n%20por%20el%20M%C3%A9todo%20ACLARA" class="inline-flex items-center gap-3 bg-white text-black px-10 py-5 rounded-full font-bold text-lg hover:scale-105 transition-all shadow-xl">
+                    Agendar reunión por WhatsApp
+                    <i data-lucide="message-circle"></i>
+                </a>
+                
+                <div class="mt-16 space-y-4 text-gray-400">
+                    <p class="text-white font-bold uppercase tracking-widest text-sm mb-6">Nuestras redes</p>
+                    <div class="flex gap-8 justify-center">
+                        <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                        <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                        <a href="#" class="hover:text-white transition-colors">Pinterest</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full border-t border-white/10 pt-12 flex flex-col justify-center items-center gap-6 text-sm text-gray-500 fade-in-section" style="transition-delay: 200ms;">
+                <div class="flex gap-8 mb-4">
+                    <a href="#" class="hover:text-white transition-colors">Términos</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                </div>
+                <p>© 2024 CONCRETO ARQS. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/542804354197?text=Hola%20Manu,%20vengo%20de%20la%20web%20y%20quiero%20agendar%20una%20reuni%C3%B3n%20por%20el%20M%C3%A9todo%20ACLARA" target="_blank" rel="noopener noreferrer" class="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform active:scale-95">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Scroll-Driven Hero Animation & Navbar Control
+        const scrollContainer = document.getElementById('hero-scroll-container');
+        const images = document.querySelectorAll('.seq-img');
+        
+        const text1 = document.getElementById('hero-text-1');
+        const text2 = document.getElementById('hero-text-2');
+        const text3 = document.getElementById('hero-text-3');
+        const finalContent = document.getElementById('hero-final-content');
+        const scrollIndicator = document.getElementById('scroll-indicator');
+        const progressBar = document.getElementById('hero-progress-bar');
+        
+        // Navbar elements
+        const navbar = document.getElementById('navbar');
+        const navLogoContainer = document.getElementById('nav-logo-container');
+        const navLogoText = document.getElementById('nav-logo-text');
+        const navLinks = document.getElementById('nav-links');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        function updateHeroScroll() {
+            if (!scrollContainer) return;
+            
+            const rect = scrollContainer.getBoundingClientRect();
+            const distanceToScroll = rect.height - window.innerHeight;
+            let scrolled = -rect.top;
+            
+            let progress = 0;
+            if (scrolled < 0) {
+                progress = 0;
+            } else if (scrolled > distanceToScroll) {
+                progress = 1;
+            } else {
+                progress = scrolled / distanceToScroll;
+            }
+
+            // --- 1. NAVBAR LOGIC ---
+            if (rect.bottom <= window.innerHeight + 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('nav-hero', 'py-6');
+                
+                navLogoContainer.classList.remove('logo-center');
+                navLogoContainer.classList.add('logo-left');
+                navLogoText.classList.remove('text-white');
+                navLogoText.classList.add('text-black');
+
+                navLinks.classList.remove('opacity-0', 'pointer-events-none');
+                navLinks.classList.add('opacity-100', 'pointer-events-auto');
+
+                mobileBtn.classList.remove('opacity-0', 'pointer-events-none', 'text-white');
+                mobileBtn.classList.add('opacity-100', 'pointer-events-auto', 'text-black');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('nav-hero', 'py-6');
+                
+                navLogoContainer.classList.add('logo-center');
+                navLogoContainer.classList.remove('logo-left');
+                navLogoText.classList.add('text-white');
+                navLogoText.classList.remove('text-black');
+
+                navLinks.classList.add('opacity-0', 'pointer-events-none');
+                navLinks.classList.remove('opacity-100', 'pointer-events-auto');
+
+                mobileBtn.classList.add('opacity-0', 'pointer-events-none', 'text-white');
+                mobileBtn.classList.remove('opacity-100', 'pointer-events-auto', 'text-black');
+            }
+
+            if(progressBar) progressBar.style.width = `${progress * 100}%`;
+
+            // --- 2. IMAGE INTERPOLATION ---
+            const numImages = images.length;
+            if (numImages > 1) {
+                images.forEach((img, index) => {
+                    if (index === 0) {
+                        img.style.opacity = 1;
+                    } else {
+                        const startFade = (index - 1) / (numImages - 1);
+                        const endFade = index / (numImages - 1);
+                        
+                        if (progress <= startFade) {
+                            img.style.opacity = 0;
+                        } else if (progress >= endFade) {
+                            img.style.opacity = 1;
+                        } else {
+                            img.style.opacity = (progress - startFade) / (endFade - startFade);
+                        }
+                    }
+                });
+            }
+
+            // --- 3. NARRATIVE TEXT SEQUENCE ---
+            if (progress < 0.20) {
+                text1.style.opacity = 1;
+                text2.style.opacity = 0;
+                text3.style.opacity = 0;
+                finalContent.style.opacity = 0;
+                finalContent.style.pointerEvents = 'none';
+            } else if (progress >= 0.20 && progress < 0.30) {
+                let p = (progress - 0.20) / 0.10;
+                text1.style.opacity = 1 - p;
+                text2.style.opacity = p;
+                text3.style.opacity = 0;
+                finalContent.style.opacity = 0;
+            } else if (progress >= 0.30 && progress < 0.50) {
+                text1.style.opacity = 0;
+                text2.style.opacity = 1;
+                text3.style.opacity = 0;
+                finalContent.style.opacity = 0;
+            } else if (progress >= 0.50 && progress < 0.60) {
+                let p = (progress - 0.50) / 0.10;
+                text1.style.opacity = 0;
+                text2.style.opacity = 1 - p;
+                text3.style.opacity = p;
+                finalContent.style.opacity = 0;
+            } else if (progress >= 0.60 && progress < 0.80) {
+                text1.style.opacity = 0;
+                text2.style.opacity = 0;
+                text3.style.opacity = 1;
+                finalContent.style.opacity = 0;
+                finalContent.style.pointerEvents = 'none';
+            } else if (progress >= 0.80 && progress < 0.90) {
+                let p = (progress - 0.80) / 0.10;
+                text1.style.opacity = 0;
+                text2.style.opacity = 0;
+                text3.style.opacity = 1 - p;
+                finalContent.style.opacity = p;
+                finalContent.style.pointerEvents = 'auto';
+            } else {
+                text1.style.opacity = 0;
+                text2.style.opacity = 0;
+                text3.style.opacity = 0;
+                finalContent.style.opacity = 1;
+                finalContent.style.pointerEvents = 'auto';
+            }
+
+            if (progress > 0.8) {
+                let p = (progress - 0.8) / 0.2;
+                scrollIndicator.style.opacity = 1 - p;
+            } else {
+                scrollIndicator.style.opacity = 1;
+            }
+        }
+
+        window.addEventListener('scroll', updateHeroScroll);
+        window.addEventListener('resize', updateHeroScroll);
+        updateHeroScroll();
+
+        // 3. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileIcon = mobileMenuBtn.querySelector('i');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                mobileIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                mobileIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                mobileIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // 4. FAQ Accordion
+        const faqButtons = document.querySelectorAll('.faq-button');
+        faqButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                const isHidden = content.classList.contains('hidden');
+                
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-icon').forEach(i => {
+                    i.setAttribute('data-lucide', 'plus');
+                    i.style.transform = 'rotate(0deg)';
+                });
+
+                if (isHidden) {
+                    content.classList.remove('hidden');
+                    icon.setAttribute('data-lucide', 'x');
+                    icon.style.transform = 'rotate(90deg)';
+                }
+                lucide.createIcons();
+            });
+        });
+
+        // 5. Scroll Animations (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
